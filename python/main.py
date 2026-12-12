@@ -10,6 +10,7 @@ import threading
 ui=WebUI()
 def handle_ui_input(client_id, data):
     print("recieved: ",client_id, data, flush=True)
+    ui.send_message("debug_log", data)
     threading.Thread(target=run_animation, daemon=True).start()
 
 
@@ -19,7 +20,7 @@ frame_array = np.array(
     [[0]*13]*8,
     dtype=np.uint8,
 )
-def run_animation():
+def run_animation(event):
     for i in range(8):
         for j in range(13):
             if frame_array[i][j]<=7:
