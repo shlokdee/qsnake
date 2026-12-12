@@ -8,6 +8,11 @@ import time
 import threading
 
 ui=WebUI()
+def handle_ui_input(client_id, data):
+    print("recieved: ",client_id, data, flush=True)
+    threading.Thread(target=run_animation, daemon=True).start()
+
+
 
 # Define a 2D numpy array of brightness values for the 8x13 LED matrix (X shape)
 frame_array = np.array(
@@ -27,6 +32,8 @@ def run_animation():
             time.sleep(0.1)
 
 
-threading.Thread(target=run_animation, daemon=True).start()
+
+
+ui.on_message("ui_input", handle_ui_input)
 
 App.run()

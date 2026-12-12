@@ -1,1 +1,23 @@
-hello there
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qsnake</title>
+</head>
+<body>
+    <button onclick="sendinput()">test</button>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket=io();
+        socket.on("connect", ()=>console.log("connected", socket.id));
+        socket.on("connect_error", (error)=>console.log("error", error))
+        function sendinput(){
+            var randomid="led"
+            var randomvalue=1
+            socket.emit("ui_input", {id:randomid, value: randomvalue})
+        }
+    </script>
+</body>
+</html>
